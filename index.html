@@ -131,19 +131,39 @@ if(show)count++;
 if(count===0)alert('इस जगह का होटल अभी उपलब्ध नहीं है।');
 document.getElementById('hotelSection').scrollIntoView({behavior:'smooth'});
 }
+
 function sendRequest(e){
-e.preventDefault();
-let phone=document.getElementById('phone').value.trim();
-if(!/^[0-9]{10}$/.test(phone)){
-alert('कृपया 10 अंकों का मोबाइल नंबर लिखें।');
-return;
+  e.preventDefault();
+
+  const hotel = document.getElementById('hotel').value;
+  const customer = document.getElementById('customer').value;
+  const phone = document.getElementById('phone').value;
+  const checkin = document.getElementById('checkin').value;
+  const checkout = document.getElementById('checkout').value;
+  const guests = document.getElementById('guests').value;
+
+  if(!/^[0-9]{10}$/.test(phone)){
+    alert('सही 10 अंकों का मोबाइल नंबर डालें।');
+    return;
+  }
+
+  if(checkout <= checkin){
+    alert('चेक-आउट तारीख चेक-इन के बाद की होनी चाहिए।');
+    return;
+  }
+
+  const message =
+    "StayHimachal Booking Request\n" +
+    "Hotel: " + hotel + "\n" +
+    "Name: " + customer + "\n" +
+    "Customer Phone: " + phone + "\n" +
+    "Check-in: " + checkin + "\n" +
+    "Check-out: " + checkout + "\n" +
+    "Guests: " + guests;
+
+  const businessNumber = "91XXXXXXXXXX";
+  const url = "https://wa.me/" + businessNumber +
+              "?text=" + encodeURIComponent(message);
+
+  window.open(url, "_blank");
 }
-if(document.getElementById('checkout').value <= document.getElementById('checkin').value){
-alert('चेक-आउट तारीख चेक-इन के बाद की होनी चाहिए।');
-return;
-}
-alert('यह अभी डेमो फॉर्म है। असली बुकिंग अभी भेजी या कन्फर्म नहीं होती।');
-}
-</script>
-</body>
-</html>
