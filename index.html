@@ -1,0 +1,149 @@
+
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>StayHimachal - Hotel Booking</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;background:#f5f7f5;color:#26352d}
+header{background:#123d32;color:white;padding:20px;text-align:center}
+header h1{font-size:28px}
+header p{margin-top:7px;color:#d6e8dc}
+.hero{padding:45px 18px;text-align:center;background:linear-gradient(135deg,#164b3c,#719b78);color:white}
+.hero h2{font-size:28px;margin-bottom:12px}
+.hero p{margin-bottom:20px}
+.search{background:white;color:#222;padding:18px;border-radius:12px;max-width:600px;margin:auto}
+.search input,.search button{width:100%;padding:13px;margin:6px 0;border:1px solid #ccc;border-radius:7px;font-size:15px}
+button{background:#e9a83b;color:#182b20;border:0;font-weight:bold;cursor:pointer}
+section{padding:25px 16px;max-width:1000px;margin:auto}
+section h2{margin-bottom:18px}
+.hotels{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+.card{background:white;border-radius:12px;overflow:hidden;box-shadow:0 3px 12px #0001}
+.card img{width:100%;height:170px;object-fit:cover}
+.info{padding:15px}
+.info h3{margin-bottom:8px}
+.info p{margin:7px 0;color:#555}
+.info button{padding:11px 16px;border-radius:7px;margin-top:8px;width:100%}
+.booking{background:#e6eee8;border-radius:12px;padding:20px}
+.booking input,.booking select{width:100%;padding:13px;margin:7px 0;border:1px solid #bbb;border-radius:7px;background:white}
+.booking button{padding:14px;width:100%;border-radius:7px;margin-top:8px}
+footer{text-align:center;background:#123d32;color:white;padding:22px;margin-top:25px}
+</style>
+</head>
+<body>
+
+<header>
+<h1>🏔️ StayHimachal</h1>
+<p>हिमाचल में आपका अपना ठिकाना</p>
+</header>
+
+<div class="hero">
+<h2>अपना पसंदीदा होटल खोजें</h2>
+<p>हिमाचल प्रदेश की खूबसूरत वादियों में ठहरने की जगह चुनें।</p>
+<div class="search">
+<input id="place" placeholder="जगह खोजें (जैसे मनाली, कुल्लू)">
+<button onclick="searchHotels()">होटल खोजें 🔍</button>
+</div>
+</div>
+
+<section id="hotelSection">
+<h2>🏨 हमारे होटल</h2>
+<div class="hotels" id="hotelList">
+
+<div class="card" data-place="manali">
+<img src="https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?w=700" alt="Hotel">
+<div class="info">
+<h3>Mountain View Hotel</h3>
+<p>📍 मनाली, हिमाचल प्रदेश</p>
+<p>डेमो कीमत: ₹2,000 प्रति रात</p>
+<button onclick="selectHotel('Mountain View Hotel')">बुकिंग रिक्वेस्ट करें</button>
+</div>
+</div>
+
+<div class="card" data-place="kullu">
+<img src="https://images.unsplash.com/photo-1566073771259-6a8506099945?w=700" alt="Hotel">
+<div class="info">
+<h3>Valley Stay Hotel</h3>
+<p>📍 कुल्लू, हिमाचल प्रदेश</p>
+<p>डेमो कीमत: ₹1,500 प्रति रात</p>
+<button onclick="selectHotel('Valley Stay Hotel')">बुकिंग रिक्वेस्ट करें</button>
+</div>
+</div>
+
+<div class="card" data-place="shimla">
+<img src="https://images.unsplash.com/photo-1571896349842-33c89424de2d?w=700" alt="Hotel">
+<div class="info">
+<h3>Hill Paradise Hotel</h3>
+<p>📍 शिमला, हिमाचल प्रदेश</p>
+<p>डेमो कीमत: ₹2,500 प्रति रात</p>
+<button onclick="selectHotel('Hill Paradise Hotel')">बुकिंग रिक्वेस्ट करें</button>
+</div>
+</div>
+
+</div>
+</section>
+
+<section id="booking">
+<h2>📝 बुकिंग रिक्वेस्ट</h2>
+<div class="booking">
+<form onsubmit="sendRequest(event)">
+<input id="hotel" placeholder="होटल का नाम" required>
+<input id="customer" placeholder="आपका नाम" required>
+<input id="phone" type="tel" placeholder="मोबाइल नंबर" required>
+<label>चेक-इन तारीख</label>
+<input id="checkin" type="date" required>
+<label>चेक-आउट तारीख</label>
+<input id="checkout" type="date" required>
+<select id="guests">
+<option>1 मेहमान</option>
+<option>2 मेहमान</option>
+<option>3 मेहमान</option>
+<option>4 मेहमान</option>
+<option>5 या अधिक मेहमान</option>
+</select>
+<button type="submit">बुकिंग रिक्वेस्ट भेजें</button>
+</form>
+<p id="message"></p>
+</div>
+</section>
+
+<footer>
+<p>© 2026 StayHimachal | हिमाचल प्रदेश</p>
+<p>आपका सफर, हमारा साथ ❤️</p>
+</footer>
+
+<script>
+function selectHotel(name){
+document.getElementById('hotel').value=name;
+document.getElementById('booking').scrollIntoView({behavior:'smooth'});
+}
+function searchHotels(){
+let q=document.getElementById('place').value.toLowerCase().trim();
+let cards=document.querySelectorAll('.card');
+let count=0;
+cards.forEach(card=>{
+let show=!q || card.dataset.place.includes(q);
+card.style.display=show?'block':'none';
+if(show)count++;
+});
+if(count===0)alert('इस जगह का होटल अभी उपलब्ध नहीं है।');
+document.getElementById('hotelSection').scrollIntoView({behavior:'smooth'});
+}
+function sendRequest(e){
+e.preventDefault();
+let phone=document.getElementById('phone').value.trim();
+if(!/^[0-9]{10}$/.test(phone)){
+alert('कृपया 10 अंकों का मोबाइल नंबर लिखें।');
+return;
+}
+if(document.getElementById('checkout').value <= document.getElementById('checkin').value){
+alert('चेक-आउट तारीख चेक-इन के बाद की होनी चाहिए।');
+return;
+}
+alert('यह अभी डेमो फॉर्म है। असली बुकिंग अभी भेजी या कन्फर्म नहीं होती।');
+}
+</script>
+</body>
+</html>
